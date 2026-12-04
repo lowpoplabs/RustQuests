@@ -2,6 +2,14 @@
 
 All notable changes to RustQuests. Format loosely follows [Keep a Changelog](https://keepachangelog.com/); versions before the first public release (2.20.3) were internal milestones.
 
+## [2.20.10] — 2026-12-04 — December update compatibility
+
+### Fixed
+- RustQuests compiles again on the December 2026 Rust update (build 27133316). Facepunch dropped Unity navmesh support (`-useOldNavmesh`) and removed the `ai.useUnityNavmesh` convar with it, which the collections crew's navmesh shim still read. RustNav is now the only mesh, so the shim always takes the RustNav path. No config or data-file changes.
+
+### Note for server owners
+- If the plugin was not loaded on the first boot after a map wipe and the map seed and size did not change, it cannot see that the wipe happened. Run `rq.wipe.carry` once after loading it to rebuild the shops, stashes and notes on the new map with the season intact (or `rq.wipe.reset` to end the season).
+
 ## [2.20.9 + RustQuestsVoice 1.3.2] — 2026-11-09 — November update compatibility
 
 ### Fixed

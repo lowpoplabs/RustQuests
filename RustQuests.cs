@@ -10,7 +10,7 @@ using UnityEngine.AI;
 
 namespace Oxide.Plugins
 {
-    [Info("Rust Quests", "LowPopLabs", "2.20.9")]
+    [Info("Rust Quests", "LowPopLabs", "2.20.10")]
     [Description("Story-driven quests: hidden trader shops, lore notes, puzzles and hunting chains that change each wipe.")]
     public class RustQuests : RustPlugin
     {
@@ -3524,7 +3524,7 @@ namespace Oxide.Plugins
         // one untyped surface for terrain, monuments and buildings, so the
         // typed overload drops the filter there. allowNpcDoors=false keeps
         // closed doors solid (the stakeout doctrine never paths into a base).
-        private static bool UnityNavmesh => ConVar.AI.useUnityNavmesh;
+        private static bool UnityNavmesh => false; // ConVar.AI.useUnityNavmesh was removed with -useOldNavmesh (Dec 2026 build): RustNav is the only mesh
 
         private static bool NavSample(Vector3 pos, out NavMeshHit hit, float maxDistance)
         {
